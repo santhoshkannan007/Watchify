@@ -1,0 +1,75 @@
+.headcomponent {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; 
+  background-color: black;
+}
+
+
+
+.about-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh; /* Ensure the about-page takes at least the full viewport height */
+}
+
+.text {
+  max-width: 800px; /* Adjust the maximum width as needed */
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Georgia', sans-serif;
+}
+
+.text h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: red;
+  text-align: center;
+}
+
+.text h2 {
+  font-size: 30px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: red;
+  text-align: center;
+}
+
+.text p {
+  font-size: 18px;
+  color: white;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.img2 {
+  filter: drop-shadow(10px 7px 20px red);
+}
+
+.about-page ul {
+  list-style-type: none;
+  padding: 0;
+  text-align: center;
+}
+
+.about-page li {
+  font-size: 18px;
+  margin-bottom: 5px;
+  padding: 5px;
+}
+
+.about-page a {
+  color: #007bff;
+}
+
+.about-page img {
+  max-width: 100%;
+  height: auto;
+  margin-top: 20px; /* Optional: Add some space between text and images */
+}
+.text ul{
+  color: white;
+}

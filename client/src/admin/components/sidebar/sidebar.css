@@ -1,0 +1,58 @@
+/* Your CSS file */
+
+.sidebarCom {
+  display: flex;
+  flex: 4;
+  height: 100vh; /* Set height to 100vh for full vertical screen */
+  width: 100vw; /* Set width to 100vw for full horizontal screen */
+  background-color: rgb(250, 250, 250);
+  position: sticky;
+  top: 50px;
+}
+
+
+.sidebarWrapper {
+  padding: 20px;
+  color: #555;
+}
+
+.sidebarMenu {
+  margin-bottom: 10px;
+}
+
+.sidebarTitle {
+  font-size: 15px;
+  color: rgb(46, 41, 41);
+}
+
+.sidebarList {
+  list-style: none;
+  padding: 0; /* Set padding to 0 to remove default list padding */
+}
+
+.sidebarListItem {
+  padding: 10px; /* Increase padding for better spacing */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #555;
+  font-weight: bold;
+}
+
+.sidebarListItem a {
+  text-decoration: none;
+  color: #555;
+  font-weight: bold;
+}
+
+.sidebarListItem.active,
+.sidebarListItem:hover {
+  background-color: rgb(228, 228, 250);
+}
+
+.sidebarIcon {
+  margin-right: 10px; /* Increase margin for better spacing */
+  font-size: 20px; /* Avoid using !important if not necessary */
+}

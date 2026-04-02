@@ -1,0 +1,168 @@
+import React, { useState } from 'react';
+// import axios from 'axios';
+import styled from 'styled-components'
+import { IoPlay } from "react-icons/io5";
+import { MdAddBox } from "react-icons/md";
+import { RiThumbUpFill, RiThumbDownFill } from "react-icons/ri";
+import { BiChevronDown } from "react-icons/bi";
+import { IoIosRemoveCircle } from "react-icons/io";
+import { useNavigate } from 'react-router-dom';
+
+const Card = ({ movieData }) => {
+  const [onHovered, setOnHovered] = useState(false);
+  const navigate = useNavigate();
+  
+  return (
+    <CardContainer
+      onMouseEnter={() => setOnHovered(true)}
+      onMouseLeave={() => setOnHovered(false)}
+    >
+      <img 
+        src={`https://image.tmdb.org/t/p/w500${movieData.image}`} 
+        alt="Movie Poster"
+        onClick={()=> navigate("/player")}
+        />
+        {
+            onHovered && (
+                <div className='hover'>
+                    <div className='image-video-wrapper'>
+                    <img 
+                    src={`https://image.tmdb.org/t/p/w500${movieData.image}`} 
+                    alt="Movie Poster"
+                    onClick={()=> navigate("/player")}
+                    />
+
+                    <video src='https://res.cloudinary.com/dkplaoicz/video/upload/v1707652083/videos/ct76rz0gzwt8w9q1wxyj.mp4'
+                    autoPlay loop controls 
+                    onClick={()=> navigate("/player")}
+                    />
+                    </div>
+                    <div className='info-container'>
+                        <h3 className='movieName' onClick={()=> navigate("/player")}>
+                          {movieData.name}
+                        </h3>
+                        <div className='icons'>
+                            <div className='controls'>
+                                <IoPlay
+                                    title="play"
+                                    onClick={()=> navigate("/player")}
+                                />
+                                <RiThumbUpFill title="Like" />
+                                <RiThumbDownFill title="Dis like" />
+                                <MdAddBox title="Add to My List" />
+                                <IoIosRemoveCircle title="Remove from List" />
+                            </div>
+                            <div className="info">
+                                <BiChevronDown title="More Info" />
+                            </div>
+                        </div>
+                        <div className='genres'>
+                            <ul>
+                            {movieData.genres.map((genre, index) => (
+                             <li key={index}>{genre}</li>
+                            ))}
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            )
+        }
+    </CardContainer>
+  )
+}
+
+const CardContainer = styled.div`
+margin-top: 1rem;
+  max-width: 230px;
+  width: 230px;
+  height: 100%;
+  cursor: pointer;
+  position: relative;
+  img {
+    border-radius: 0.2rem;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+
+  }
+  .hover {
+    z-index: 99;
+    height: max-content;
+    width: 20rem;
+    position: absolute;
+    top: -18vh;
+    left: 0;
+    border-radius: 0.2rem;
+    border: 0.1rem solid gray;
+    background-color: #181818;
+    transition: 0.3s ease-out;
+    .image-video-wrapper {
+        position: relative;
+        height: 140px;
+        img {
+          width: 100%;
+          height: 150px;
+          object-fit: cover;
+          border-radius: 0.3rem;
+          top: 0;
+          z-index: 4;
+          position: absolute;
+        }
+        video {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 0.3rem;
+            top: 0;
+            z-index: 4;
+            position: absolute;
+          }
+        }
+        .info-container {
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+            gap: 0.5rem;
+            .movieName {
+              color: white;
+            }
+          }
+          .icons {
+            display: flex;
+            justify-content: space-between;
+            .controls {
+              display: flex;
+              gap: 0.5rem;
+            }
+      
+            svg {
+              color: white;
+              border: 0.1rem solid white;
+              border-radius: 50%;
+              font-size: 1.5rem;
+              cursor: pointer;
+              transition: 0.3s ease-in-out;
+              &:hover {
+                color: #b8b8b8;
+              }
+            }
+          }
+          .genres {
+            display: flex;
+            color: white;
+            ul {
+              display: flex;
+              gap: 1rem;
+              li {
+                padding-right: 0.7rem;
+                &:first-of-type {
+                  list-style-type: none;
+                }
+              }
+            }
+          }
+        }
+`
+
+export default Card
