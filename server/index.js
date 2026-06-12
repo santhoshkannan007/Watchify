@@ -30,7 +30,9 @@ const listSchema = new mongoose.Schema({
 const List = mongoose.model("List", listSchema);
 
 
-mongoose.connect("mongodb+srv://santhosh:santhosh@cluster0.meubxrc.mongodb.net/watchify?retryWrites=true&w=majority")
+require("dotenv").config();
+
+mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/watchify")
 .then(()=>console.log("Db Connect Successfully !"))
 .catch(err=>console.log(err));
 
